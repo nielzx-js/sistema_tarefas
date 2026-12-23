@@ -3,10 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/login/index.css">
+    <link rel="stylesheet" href="/css/login/index.css">
     <title>Faça Login</title>
 </head>
 <body>
-    
+    <h3> Faça login</h3>
+    <form action="/login" method="POST">
+        <label for ="email">Informe seu email: </label><br>
+        <input type="email" placeholder="insira seu email" name="email"><br>
+        <label for="senha">Informe sua senha: </label><br>
+        <input type="text" placeolder="sua senha" name="senha"><br>
+        <button type="submit">Conectar</button>
+    </form>
 </body>
 </html>
