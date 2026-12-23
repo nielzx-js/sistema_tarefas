@@ -1,5 +1,5 @@
 const pool = require('../database');
-
+const bcrypt=require('bcrypt')
 async function buscarPorEmail(email) {
   const query = 'SELECT * FROM usuarios WHERE email = $1';
   const result = await pool.query(query, [email]);
@@ -13,13 +13,13 @@ async function buscarPorEmailESenha(email, senha) {
 }
 
 async function criarUsuario(email, senha) {
+  const senhaHash=await bcrypt.hash(senha,10)
   const query = `
     INSERT INTO usuarios (email, senha)
     VALUES ($1, $2)
     RETURNING id, email
   `;
-  const result = await pool.query(query, [email, senha]);
-  return result.rows[0] || null;
+  const result = await pool.query(query, [email, senhaHash]);
 }
 
 module.exports = {

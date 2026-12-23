@@ -11,6 +11,7 @@ function renderRegister(req, res) {
 async function login(req, res) {
   try {
     const { email, senha } = req.body;
+    const senhaHash=await bcypt.compare()
     const usuario = await usuarioModel.buscarPorEmailESenha(email, senha);
 
     if (usuario) {
