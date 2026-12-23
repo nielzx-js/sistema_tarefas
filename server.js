@@ -26,6 +26,7 @@ app.post('/login', async(req,res)=>{
         res.send(`
             <script>
             alert("registro feito com sucesso. A pag inicial eu faço dps tmj")
+            window.location.href='/'
             </script>
             `)
     }
